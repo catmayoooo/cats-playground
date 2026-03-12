@@ -1,0 +1,340 @@
+:root {
+  --bg: #ece9e4;
+  --tile: #f7f6f2;
+  --line: #111111;
+  --text: #111111;
+  --muted: #3d3d3d;
+  --radius-hover: 8px;
+  --transition: 180ms ease;
+  --max-width: 1440px;
+  --header-bg: rgba(236, 233, 228, 0.96);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Courier New", Courier, monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page-frame {
+  width: min(100%, var(--max-width));
+  margin: 0 auto;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  min-height: 100vh;
+}
+
+/* ------------------ HEADER ------------------ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  padding: 1.2rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+}
+
+.header-left {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.site-name {
+  font-size: 2rem;
+  line-height: 1;
+  display: inline-block;
+  width: fit-content;
+}
+
+.site-intro {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  max-width: 38rem;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+  font-size: 0.95rem;
+}
+
+.site-nav a {
+  opacity: 0.65;
+}
+
+.site-nav a.active,
+.site-nav a:hover {
+  opacity: 1;
+}
+
+/* ------------------ GRID ------------------ */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  background: var(--line);
+  gap: 1px;
+}
+
+.project-tile {
+  grid-column: span 4;
+  background: var(--line);
+  display: block;
+}
+
+.tile-large {
+  grid-column: span 8;
+}
+
+.tile-wide {
+  grid-column: span 8;
+}
+
+.tile-inner {
+  background: var(--tile);
+  transition: border-radius var(--transition);
+  overflow: hidden;
+  height: 100%;
+  border-radius: 0;
+}
+
+.project-tile:hover .tile-inner {
+  border-radius: var(--radius-hover);
+}
+
+/* ------------------ IMAGE AREA ------------------ */
+
+.tile-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #dcd8d1;
+  position: relative;
+}
+
+.tile-large .tile-media,
+.tile-wide .tile-media {
+  aspect-ratio: 16 / 10;
+}
+
+.tile-media img {
+  object-fit: cover;
+}
+
+/* desktop hover dim layer */
+.tile-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(247, 246, 242, 0.72);
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+/* ------------------ DESKTOP HOVER OVERLAY ------------------ */
+
+.tile-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+.tile-overlay-content {
+  max-width: 85%;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text);
+}
+
+.tile-overlay-content h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.1vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.tile-overlay-content p,
+.tile-overlay-content span {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.3;
+}
+
+.tile-overlay-content p {
+  color: var(--text);
+}
+
+.tile-overlay-content span {
+  margin-top: 0.2rem;
+}
+
+.project-tile:hover .tile-media::after,
+.project-tile:hover .tile-overlay {
+  opacity: 1;
+}
+
+/* hidden on desktop */
+.tile-info-mobile {
+  display: none;
+}
+
+/* ------------------ PAGE CONTENT DEFAULTS ------------------ */
+
+.page-content {
+  padding: 1.2rem;
+}
+
+.page-copy {
+  max-width: 42rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.page-copy h1 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.page-copy p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* ------------------ TABLET ------------------ */
+
+@media (max-width: 1000px) {
+  .project-tile,
+  .tile-large,
+  .tile-wide {
+    grid-column: span 6;
+  }
+}
+
+/* ------------------ MOBILE ------------------ */
+
+@media (max-width: 700px) {
+  .page-frame {
+    border-left: none;
+    border-right: none;
+    width: 100%;
+  }
+
+  .site-header {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+
+  .site-name {
+    font-size: 1.5rem;
+  }
+
+  .site-intro {
+    font-size: 0.92rem;
+    max-width: 100%;
+  }
+
+  .site-nav {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-tile,
+  .tile-large,
+  .tile-wide {
+    grid-column: auto;
+  }
+
+  /* no hover rounding on mobile */
+  .project-tile:hover .tile-inner {
+    border-radius: 0;
+  }
+
+  /* remove overlay behavior on mobile */
+  .tile-media::after {
+    display: none;
+  }
+
+  .tile-overlay {
+    display: none;
+  }
+
+  /* show info below image instead */
+  .tile-info-mobile {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.9rem 1rem 1rem;
+    border-top: 1px solid var(--line);
+    background: var(--tile);
+  }
+
+  .tile-info-mobile h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .tile-info-mobile p,
+  .tile-info-mobile span {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  .tile-info-mobile p {
+    color: var(--muted);
+  }
+
+  .page-content {
+    padding: 1rem;
+  }
+
+  .page-copy h1 {
+    font-size: 1.25rem;
+  }
+
+  .page-copy p {
+    font-size: 0.95rem;
+  }
+}
